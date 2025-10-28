@@ -11,6 +11,8 @@ env/
 
 # Data files
 data/uploads/
+data/existing_components/*
+!data/existing_components/.gitkeep
 *.npy
 data/component_metadata.json
 
