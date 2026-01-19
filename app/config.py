@@ -27,5 +27,14 @@ DELETION_PASSWORD = os.getenv("DELETION_PASSWORD", "ansh123")
 if DELETION_PASSWORD == "ansh123":
     print("⚠️  WARNING: Using default deletion password. Set DELETION_PASSWORD in .env for production!")
 
+# === AI FINDER CONFIGURATION ===
+AI_FINDER_PASSWORD = os.getenv("AI_FINDER_PASSWORD", "ansh123")
+
+# LLM API Keys (set in .env file)
+# GOOGLE_API_KEY - For Google Gemini
+# OPENAI_API_KEY - For OpenAI GPT-4o
+# ANTHROPIC_API_KEY - For Anthropic Claude
+
 # === FILE UPLOAD ===
 ALLOWED_EXTENSIONS = {'png', 'jpg', 'jpeg', 'webp'}
+

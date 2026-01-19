@@ -46,3 +46,39 @@ def get_device():
         str: Device name ('cuda' or 'cpu')
     """
     return device
+
+
+def get_model():
+    """
+    Get the loaded CLIP model instance.
+    Loads the model if not already loaded.
+    
+    Returns:
+        SentenceTransformer: The CLIP model
+    """
+    global model
+    if model is None:
+        load_model()
+    return model
+
+
+def get_transform():
+    """
+    Get the image transform for the CLIP model.
+    For SentenceTransformer CLIP, preprocessing is handled internally.
+    Returns a basic PIL to tensor transform.
+    
+    Returns:
+        Callable: Transform function
+    """
+    from torchvision import transforms
+    
+    return transforms.Compose([
+        transforms.Resize((224, 224)),
+        transforms.ToTensor(),
+        transforms.Normalize(
+            mean=[0.48145466, 0.4578275, 0.40821073],
+            std=[0.26862954, 0.26130258, 0.27577711]
+        )
+    ])
+
